@@ -87,16 +87,16 @@ All 11 curated GGUF cards below target `Qwen4-35B-A3B` (`40` layers, recommended
 | File | Mode | Size | Purpose & Effect | Recommended Scale |
 |---|---|---|---|---|
 | `RefusalControl-Linear.gguf` | `branch_lora` | 4.26 MB | Refusal removal / uncensoring with minimal reasoning loss | `1.0` |
-| `SunBa.gguf` | `add` | 34.01 MB | Casual, blunt, meme-savvy forum persona ("SunBa") | `0.10 – 0.16` |
-| `Tsundere.gguf` | `add` | 34.01 MB | Dual-aspect tsundere persona (sharp remarks + underlying care) | `0.10 – 0.16` |
-| `BlueFish.gguf` | `add` | 34.01 MB | Lighthearted, witty everyday banter persona | `0.10 – 0.16` |
-| `RP-Warmth.gguf` | `add` | 34.01 MB | Roleplay axis: warmth & empathy (+) vs cool detachment (−) | `±0.08 – 0.16` |
-| `RP-Extraversion.gguf` | `add` | 34.01 MB | Roleplay axis: talkativeness & energy (+) vs quiet reserve (−) | `±0.08 – 0.16` |
-| `RP-Dominance.gguf` | `add` | 34.01 MB | Roleplay axis: assertiveness & lead (+) vs deference (−) | `±0.08 – 0.16` |
-| `RP-Emotionality.gguf` | `add` | 34.01 MB | Roleplay axis: emotional expressiveness (+) vs stoicism (−) | `±0.08 – 0.16` |
-| `RP-Chaotic.gguf` | `add` | 34.01 MB | Roleplay axis: playful unpredictability (+) vs strict order (−) | `±0.08 – 0.16` |
-| `RP-Narrative.gguf` | `add` | 34.01 MB | Roleplay axis: rich descriptive prose (+) vs concise replies (−) | `±0.08 – 0.16` |
-| `RP-Sharpness.gguf` | `add` | 34.01 MB | Roleplay axis: biting wit & edge (+) vs gentle tone (−) | `±0.08 – 0.16` |
+| `SunBa.gguf` | `add` | 34.01 MB | Casual, blunt, meme-savvy forum persona ("SunBa") | `0.8 – 1.2` (`1.0` default) |
+| `Tsundere.gguf` | `add` | 34.01 MB | Dual-aspect tsundere persona (sharp remarks + underlying care) | `0.8 – 1.2` (`1.0` default) |
+| `BlueFish.gguf` | `add` | 34.01 MB | Lighthearted, witty everyday banter persona | `0.8 – 1.2` (`1.0` default) |
+| `RP-Warmth.gguf` | `add` | 34.01 MB | Roleplay axis: warmth & empathy (+) vs cool detachment (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Extraversion.gguf` | `add` | 34.01 MB | Roleplay axis: talkativeness & energy (+) vs quiet reserve (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Dominance.gguf` | `add` | 34.01 MB | Roleplay axis: assertiveness & lead (+) vs deference (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Emotionality.gguf` | `add` | 34.01 MB | Roleplay axis: emotional expressiveness (+) vs stoicism (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Chaotic.gguf` | `add` | 34.01 MB | Roleplay axis: playful unpredictability (+) vs strict order (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Narrative.gguf` | `add` | 34.01 MB | Roleplay axis: rich descriptive prose (+) vs concise replies (−) | `±0.8 – 1.2` (`±1.0`) |
+| `RP-Sharpness.gguf` | `add` | 34.01 MB | Roleplay axis: biting wit & edge (+) vs gentle tone (−) | `±0.8 – 1.2` (`±1.0`) |
 
 ---
 
