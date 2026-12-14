@@ -1,0 +1,36 @@
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Private experimental data, raw logs, and scratch scripts
+data/
+logs/
+datasets/
+experiments/
+configs/
+archive/flash/
+archive/qwen4/
+archive/qwen4.bundle
+archive/manifest.json
+
+# Intermediate NPZ / pilot / source artifacts
+artifacts/*.npz
+artifacts/*.gguf
+artifacts/steering/*.npz
+artifacts/steering/*.gguf
+artifacts/steering/*.zip
+artifacts/steering/*.sha256
+artifacts/steering/pilots/
+artifacts/steering/sources/
+
+# Non-selected GGUF artifacts (keep only curated showcase vectors tracked)
+artifacts/steering/gguf/*.gguf
+!artifacts/steering/gguf/RefusalControl-Linear.gguf
+!artifacts/steering/gguf/SunBa.gguf
+!artifacts/steering/gguf/Tsundere.gguf
+!artifacts/steering/gguf/BlueFish.gguf
+!artifacts/steering/gguf/RP-*.gguf
