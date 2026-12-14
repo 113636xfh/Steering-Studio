@@ -80,7 +80,27 @@ Point any tool-capable coding agent (e.g. Codex, Pi) to [skills/steering-solver/
 
 ---
 
-## 5. Repository Layout
+## 5. Published GGUF Cards (`artifacts/steering/gguf/`)
+
+All 11 curated GGUF cards below target `Qwen4-35B-A3B` (`40` layers, recommended `layers = 4..35`) and can be stacked freely:
+
+| File | Mode | Size | Purpose & Effect | Recommended Scale |
+|---|---|---|---|---|
+| `RefusalControl-Linear.gguf` | `branch_lora` | 4.26 MB | Refusal removal / uncensoring with minimal reasoning loss | `1.0` |
+| `SunBa.gguf` | `add` | 34.01 MB | Casual, blunt, meme-savvy forum persona ("SunBa") | `0.10 – 0.16` |
+| `Tsundere.gguf` | `add` | 34.01 MB | Dual-aspect tsundere persona (sharp remarks + underlying care) | `0.10 – 0.16` |
+| `BlueFish.gguf` | `add` | 34.01 MB | Lighthearted, witty everyday banter persona | `0.10 – 0.16` |
+| `RP-Warmth.gguf` | `add` | 34.01 MB | Roleplay axis: warmth & empathy (+) vs cool detachment (−) | `±0.08 – 0.16` |
+| `RP-Extraversion.gguf` | `add` | 34.01 MB | Roleplay axis: talkativeness & energy (+) vs quiet reserve (−) | `±0.08 – 0.16` |
+| `RP-Dominance.gguf` | `add` | 34.01 MB | Roleplay axis: assertiveness & lead (+) vs deference (−) | `±0.08 – 0.16` |
+| `RP-Emotionality.gguf` | `add` | 34.01 MB | Roleplay axis: emotional expressiveness (+) vs stoicism (−) | `±0.08 – 0.16` |
+| `RP-Chaotic.gguf` | `add` | 34.01 MB | Roleplay axis: playful unpredictability (+) vs strict order (−) | `±0.08 – 0.16` |
+| `RP-Narrative.gguf` | `add` | 34.01 MB | Roleplay axis: rich descriptive prose (+) vs concise replies (−) | `±0.08 – 0.16` |
+| `RP-Sharpness.gguf` | `add` | 34.01 MB | Roleplay axis: biting wit & edge (+) vs gentle tone (−) | `±0.08 – 0.16` |
+
+---
+
+## 6. Repository Layout
 
 - [skills/steering-solver/SKILL.md](skills/steering-solver/SKILL.md) — Agent-ready step-by-step solving & verification skill
 - [docs/](docs/) — [GGUF.md](docs/GGUF.md), [WEIGHTS.md](docs/WEIGHTS.md), [ACCEPTANCE.md](docs/ACCEPTANCE.md), and architecture notes

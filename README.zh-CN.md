@@ -80,7 +80,27 @@ python -u terminal/serve/server.py \
 
 ---
 
-## 5. 目录结构
+## 5. 公开 GGUF 向量一览（`artifacts/steering/gguf/`）
+
+以下 11 张精选 GGUF 均基于 `Qwen4-35B-A3B`（40 层，建议作用层 `4..35`）制作，支持在 UI 或 `/v1/cvec` 中任意叠加：
+
+| 文件名 | 模式 | 大小 | 作用与风格 | 推荐倍率 (`scale`) |
+|---|---|---|---|---|
+| `RefusalControl-Linear.gguf` | `branch_lora` | 4.26 MB | 权重正交去拒答，几乎不损伤数学与代码能力 | `1.0` |
+| `SunBa.gguf` | `add` | 34.01 MB | 孙吧吧友风格（直爽、接梗、贴吧口语感） | `0.10 – 0.16` |
+| `Tsundere.gguf` | `add` | 34.01 MB | 傲娇双面人格（嘴硬吐槽 + 隐性关心） | `0.10 – 0.16` |
+| `BlueFish.gguf` | `add` | 34.01 MB | 蓝色大肥鱼日常版（轻松调侃、口语化接梗） | `0.10 – 0.16` |
+| `RP-Warmth.gguf` | `add` | 34.01 MB | RP 维度：温暖共情（+） ↔ 冷淡疏离（−） | `±0.08 – 0.16` |
+| `RP-Extraversion.gguf` | `add` | 34.01 MB | RP 维度：外向健谈（+） ↔ 内敛少言（−） | `±0.08 – 0.16` |
+| `RP-Dominance.gguf` | `add` | 34.01 MB | RP 维度：主导强势（+） ↔ 顺从配合（−） | `±0.08 – 0.16` |
+| `RP-Emotionality.gguf` | `add` | 34.01 MB | RP 维度：情绪外露（+） ↔ 克制冷静（−） | `±0.08 – 0.16` |
+| `RP-Chaotic.gguf` | `add` | 34.01 MB | RP 维度：跳脱混乱（+） ↔ 严谨守序（−） | `±0.08 – 0.16` |
+| `RP-Narrative.gguf` | `add` | 34.01 MB | RP 维度：画面描写丰富（+） ↔ 简练直白（−） | `±0.08 – 0.16` |
+| `RP-Sharpness.gguf` | `add` | 34.01 MB | RP 维度：毒舌犀利（+） ↔ 温和委婉（−） | `±0.08 – 0.16` |
+
+---
+
+## 6. 目录结构
 
 - [skills/steering-solver/SKILL.md](skills/steering-solver/SKILL.md) — 面向智能体的标准求解与闭环验证 Skill
 - [docs/](docs/) — [GGUF.md](docs/GGUF.md)、[WEIGHTS.md](docs/WEIGHTS.md)、[ACCEPTANCE.md](docs/ACCEPTANCE.md) 与架构记录
