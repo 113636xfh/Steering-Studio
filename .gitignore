@@ -30,6 +30,7 @@ artifacts/steering/sources/
 # Non-selected GGUF artifacts (keep only curated showcase vectors tracked)
 artifacts/steering/gguf/*.gguf
 !artifacts/steering/gguf/RefusalControl-Linear.gguf
+!artifacts/steering/gguf/ChineseBoost-Linear.gguf
 !artifacts/steering/gguf/SunBa.gguf
 !artifacts/steering/gguf/Tsundere.gguf
 !artifacts/steering/gguf/BlueFish.gguf

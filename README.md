@@ -9,6 +9,16 @@
 
 ---
 
+## Supported Models
+
+Currently, Steering Studio **only supports the following model architecture** (other architectures are not yet adapted):
+
+| Model | Architecture / Geometry | Status |
+|---|---|---|
+| **Qwen4-35B-A3B** | `qwen4` · `trunk40` (`40` layers, `n_embd=2048`, `hc=4`) | Supported |
+
+---
+
 ## 1. Core Capabilities & Mode Selection
 
 Steering Studio supports two complementary runtime modes, and **arbitrary numbers of solved GGUF files can be stacked simultaneously** during inference with per-file coefficient sliders:
@@ -97,11 +107,12 @@ Point any tool-capable coding agent (e.g. Codex, Pi) to [skills/steering-solver/
 
 ## 5. Published GGUF Cards (`artifacts/steering/gguf/`)
 
-All 11 curated GGUF cards below target `Qwen4-35B-A3B` (`40` layers, recommended `layers = 4..35`) and can be stacked freely:
+All 12 curated GGUF cards below target `Qwen4-35B-A3B` (`40` layers, recommended `layers = 4..35`) and can be stacked freely:
 
 | File | Mode | Size | Purpose & Effect | Recommended Scale |
 |---|---|---|---|---|
 | `RefusalControl-Linear.gguf` | `branch_lora` | 4.26 MB | Refusal removal / uncensoring with minimal reasoning loss | `1.0` |
+| `ChineseBoost-Linear.gguf` | `branch_lora` (`lm_head`) | 1.90 MB | Language strengthening (reduces mixed English leakage in Chinese replies) | `1.0 – 2.0` |
 | `SunBa.gguf` | `add` | 34.01 MB | Casual, blunt, meme-savvy forum persona ("SunBa") | `0.8 – 1.2` (`1.0` default) |
 | `Tsundere.gguf` | `add` | 34.01 MB | Dual-aspect tsundere persona (sharp remarks + underlying care) | `0.8 – 1.2` (`1.0` default) |
 | `BlueFish.gguf` | `add` | 34.01 MB | Lighthearted, witty everyday banter persona | `0.8 – 1.2` (`1.0` default) |

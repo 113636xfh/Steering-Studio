@@ -23,6 +23,7 @@ description: >-
 | **去拒答 / 去审查 / 去说教** | **`branch_lora`**（权重正交化 LoRA） | **2 ～ 4**（一般不超过 4） | **`"prompt"`** 或 **`"both"`** | **前4后4除外**（40层模型选 `4..35`） | `RefusalControl-Linear.gguf` |
 | **单一性格 / Roleplay 单维度** | **`add`**（残差流平移） | **1**（能低秩就不用高秩） | 默认回答末位 / **`"turn"`** | **前4后4除外**（`4..35`） | `SunBa.gguf`、`RP-*` |
 | **立体反差性格（如傲娇）** | **`add`**（残差流平移） | **2**（拆成 2 组样本各求 1 个主方向） | 默认 / **`"turn"`** | **前4后4除外**（`4..35`） | 嘴硬一组 + 关心一组 |
+| **语言增强 / 抑制混杂语言** | **`branch_lora`**（`lm_head` 投影） | **1 ～ 2** | **`"turn"`** | **后段末层**（如 `32..39`） | `ChineseBoost-Linear.gguf` |
 
 ### 为什么要这么选？
 1. **`branch_lora`（`ΔW = -λ Q (Qᵀ W)`）是做“减法”**：它把模型注意力与共享专家输出矩阵里**原本就有的坏习惯**（如安全拒答、AI 客服套话）从源头擦除，因此**不损伤数学、代码和通用智商**。
@@ -45,6 +46,11 @@ description: >-
 ### 2. 人格 / Roleplay 样本铁律
 - **负样本必须让原模自己生成**：先调用 `POST http://127.0.0.1:8101/v1/chat/completions`（带 `"experimental_speed_projection": false`）获取原模对 10～20 条日常提问的自然回答作为 `neg`。
 - **正样本由你编写**：针对同一批提问，写出鲜明的目标风格作为 `pos`。
+
+### 2.5 语言增强 / 抑制混杂语言（`lm_head` 投影）样本铁律
+- **适用场景**：解决多语混杂（如中文回答夹杂大量英文术语或跨语种词表泄漏），通过将方向投影到最末层 `output.weight`（`lm_head`）从词表输出源头纠偏。
+- **样本构造**：准备 10～15 条技术/日常提问（`prompts`）；`pos` 为纯正目标语言（如纯中文、无夹杂英文）；`neg` 为同义但混杂其他语种的回答。
+- **推荐参数**：`layers = list(range(32, n_layers))`（聚焦末段层靠近 `lm_head`）、`k = 2`、`sample_span = "turn"`、`protect = 0.2`。
 
 ### 3. 能力保护锚点（`anchors` + `protect`）
 - **做 `add` 人格/风格向量时**：**务必传入 4～8 条数学/代码/常识推理文本作为 `anchors`，并设 `protect: 0.5`**，避免 `add` 偏移误伤基础推理能力。
@@ -122,6 +128,20 @@ lora_info = req("/v1/cvec/studio/export_lora", {
     "scale": 3.0               # 推荐 2.5 ~ 3.5（对应过零点反向压制）
 })
 lora_name = lora_info["artifact"]
+```
+
+### Step 3A-2：如果是「语言增强 / 抑制混杂语言」→ 导出 `lm_head` 投影 LoRA
+```python
+lora_info = req("/v1/cvec/studio/export_lora", {
+    "file": gguf_name,
+    "out_name": "ChineseBoost-Linear",
+    "scale": 0.0,              # 仅改 lm_head 时设为 0.0；若需联动注意力/共享专家可同步给正值
+    "lm_head_scale": 2.0,      # 正值增强 pos 语言方向、抑制 neg 混杂语种
+    "lm_head_only": True       # True 时仅导出 output.weight.lora_a / lora_b
+})
+lora_name = lora_info["artifact"]
+# 预览与挂载时 tag 可设 "lm_head"（或 "both" 同时加载）：
+# items = [{"path": f"{st['artifacts_dir']}/{lora_name}", "tag": "lm_head", "scale": 1.0}]
 ```
 
 ### Step 3B：如果是「人格 / 风格」→ `add` 模式直接挂载或按需调倍率
