@@ -46,7 +46,22 @@
 
 ## 3. 快速上手
 
-### 3.1 启动带 Steering Studio 的 Strata 服务
+### 3.1 安装与编译引擎
+
+克隆 **Steering Studio** 后，将离线源码包 `feat/cvec-studio` 合入上游 Strata（`v0.2.30`）并编译 `strata`：
+
+```bash
+git clone https://github.com/113636xfh/Steering-Studio.git
+git clone https://github.com/Niko1221/Strata.git && cd Strata
+git fetch ../Steering-Studio/archive/steering-ft.bundle feat/cvec-studio:feat/cvec-studio
+git checkout feat/cvec-studio
+
+# CUDA 编译（将 70 替换为你的显卡算力，如 86/89/120）
+cmake -S engine -B build -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DSTRATA_GEOMETRY=q4_lite -DCMAKE_CUDA_ARCHITECTURES=70
+cmake --build build --target strata -j
+```
+
+### 3.2 启动带 Steering Studio 的 Strata 服务
 
 ```bash
 # 可选：指定求解产物 GGUF 与诊断缓存目录
@@ -61,7 +76,7 @@ python -u terminal/serve/server.py \
 
 浏览器访问 `http://127.0.0.1:8101/` 即可使用 **Steering Studio**（支持多 GGUF 任意叠加滑块、分组正负样本编辑、前 4 后 4 除外快捷选层，以及一键复制本机 Agent Skill 路径）。
 
-### 3.2 智能体全自动求解
+### 3.3 智能体全自动求解
 
 将 [skills/steering-solver/SKILL.md](skills/steering-solver/SKILL.md) 路径交给任意支持工具调用的智能体（如 Codex、Pi），即可自动完成几何探测、样本构建、求解导出与基于 `/v1/cvec/studio/preview` 的闭环调参。
 

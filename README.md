@@ -46,7 +46,22 @@ Steering Studio supports two complementary runtime modes, and **arbitrary number
 
 ## 3. Quick Start
 
-### 3.1 Launch Strata with Steering Studio
+### 3.1 Install & Build Engine
+
+Clone **Steering Studio**, apply the bundled `feat/cvec-studio` branch onto upstream Strata (`v0.2.30`), and build the `strata` binary:
+
+```bash
+git clone https://github.com/113636xfh/Steering-Studio.git
+git clone https://github.com/Niko1221/Strata.git && cd Strata
+git fetch ../Steering-Studio/archive/steering-ft.bundle feat/cvec-studio:feat/cvec-studio
+git checkout feat/cvec-studio
+
+# Build with CUDA (replace 70 with your GPU SM, e.g. 86/89/120)
+cmake -S engine -B build -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DSTRATA_GEOMETRY=q4_lite -DCMAKE_CUDA_ARCHITECTURES=70
+cmake --build build --target strata -j
+```
+
+### 3.2 Launch Strata with Steering Studio
 
 ```bash
 # Optional: specify where solved GGUFs and diagnostics are stored
@@ -61,7 +76,7 @@ python -u terminal/serve/server.py \
 
 Open `http://127.0.0.1:8101/` in a browser to access **Steering Studio** (featuring multi-GGUF stacking sliders, grouped pair editors, layer presets, and a one-click copy button for the local Agent Skill path).
 
-### 3.2 Autonomous Agent Solving
+### 3.3 Autonomous Agent Solving
 
 Point any tool-capable coding agent (e.g. Codex, Pi) to [skills/steering-solver/SKILL.md](skills/steering-solver/SKILL.md). The agent will automatically inspect `/v1/cvec/studio/state`, construct paired samples, solve & export `branch_lora` / `add` GGUFs, and run closed-loop `scale` tuning via `/v1/cvec/studio/preview`.
 
