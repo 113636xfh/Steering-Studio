@@ -133,3 +133,13 @@ python -u terminal/serve/server.py \
 - [artifacts/steering/gguf/](artifacts/steering/gguf/) — 已验证的 GGUF 控制向量成品库（去拒答、孙吧、7 维 Roleplay 等）
 - [archive/steering-ft.bundle](archive/steering-ft.bundle) — Strata `feat/cvec-studio` 分支离线源码归档包
 - [tools/](tools/) & [experiments/](experiments/) — 批量评测、对比压测与历史实验脚本
+
+---
+
+## 7. 交流群
+
+本地模型微调交流群（QQ）：
+
+<img src="docs/qq-group.jpg" alt="QQ群二维码" width="260">
+
+群号：**11130131960**，用 QQ 扫一扫即可加入。

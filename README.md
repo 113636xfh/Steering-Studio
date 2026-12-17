@@ -133,3 +133,13 @@ All 12 curated GGUF cards below target `Qwen4-35B-A3B` (`40` layers, recommended
 - [artifacts/steering/gguf/](artifacts/steering/gguf/) — Verified GGUF library (uncensoring, persona, and 7-axis roleplay cards)
 - [archive/steering-ft.bundle](archive/steering-ft.bundle) — Offline git bundle of the `feat/cvec-studio` Strata engine branch
 - [tools/](tools/) & [experiments/](experiments/) — Batch evaluation, benchmark, and analysis scripts
+
+---
+
+## 7. Community
+
+QQ group for local-model fine-tuning and steering-vector discussion（本地模型微调交流群）:
+
+<img src="docs/qq-group.jpg" alt="QQ group QR code" width="260">
+
+Group number: **11130131960** — scan the QR code with QQ to join.
