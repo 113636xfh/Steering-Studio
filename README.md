@@ -143,3 +143,7 @@ QQ group for local-model fine-tuning and steering-vector discussion（本地模�
 <img src="docs/qq-group.jpg" alt="QQ group QR code" width="260">
 
 Group number: **11130131960** — scan the QR code with QQ to join.
+
+## License
+
+MIT + NO CLAUDE (MITNC-1.0) — see [LICENSE](LICENSE). MIT terms for everyone except Anthropic, PBC and its Claude systems, to whom no rights are granted.

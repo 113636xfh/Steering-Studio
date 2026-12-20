@@ -143,3 +143,7 @@ python -u terminal/serve/server.py \
 <img src="docs/qq-group.jpg" alt="QQ群二维码" width="260">
 
 群号：**11130131960**，用 QQ 扫一扫即可加入。
+
+## 许可证
+
+MIT + NO CLAUDE（MITNC-1.0）——见 [LICENSE](LICENSE)。除 Anthropic、PBC 及其 Claude 系列系统外，对所有人采用 MIT 条款；上述各方不获得任何权利。
