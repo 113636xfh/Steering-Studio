@@ -142,7 +142,7 @@ QQ group for local-model fine-tuning and steering-vector discussion（本地模�
 
 <img src="docs/qq-group.jpg" alt="QQ group QR code" width="260">
 
-Group number: **11130131960** — scan the QR code with QQ to join.
+Group number: **1131031960** — scan the QR code with QQ to join.
 
 ## License
 
