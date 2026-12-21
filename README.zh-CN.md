@@ -142,7 +142,7 @@ python -u terminal/serve/server.py \
 
 <img src="docs/qq-group.jpg" alt="QQ群二维码" width="260">
 
-群号：**11130131960**，用 QQ 扫一扫即可加入。
+群号：**1131031960**，用 QQ 扫一扫即可加入。
 
 ## 许可证
 
