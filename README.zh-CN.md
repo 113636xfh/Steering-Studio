@@ -11,11 +11,15 @@
 
 ## 支持模型列表
 
-当前 Steering Studio **仅支持以下模型**（其他模型架构暂未适配）：
+当前 Steering Studio 支持以下模型架构：
 
-| 模型 | 架构 / 几何规格 | 状态 |
-|---|---|---|
-| **Qwen4-35B-A3B** | `qwen4` · `trunk40`（`40` 层、`n_embd=2048`、`hc=4`） | 已支持 |
+| 模型 | 架构 / 几何规格 | 支持模式 | 状态 |
+|---|---|---|---|
+| **Qwen4-35B-A3B** | `qwen4` · `trunk40`（`40` 层、`n_embd=2048`、`hc=4`） | `add`、`branch_lora`（含 `lm_head` + 注意力/共享专家） | 已支持 |
+| **Qwen3.8-Flash-Next** | `qwen3.8-flash-next`（`48` 层、`n_embd=2560`、混合 GDN+QSA、`512` 专家 / `Top-10`，推荐层 `4..43`） | `add`（经 `/v1/cvec` + `/v1/latent` 残差注入与提取） | 已支持（`branch_lora` 导出待适配） |
+
+> **已验证的 Qwen3.8-Flash-Next 向量**（详见 [archive/flash/README.md](archive/flash/README.md)）：  
+> `Flash-SelfEmotion-Think-CVec.gguf` 与 `Flash-UserFavor-Think-CVec.gguf`（仅含 `4..43` 层，`mode="add"`，单用推荐 `scale = 0.04 ～ 0.05`，双向量叠加推荐 `0.025 + 0.025`）。
 
 ---
 

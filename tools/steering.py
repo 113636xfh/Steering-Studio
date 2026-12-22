@@ -28,7 +28,12 @@ class Steering:
         return self.request("/v1/cvec/studio/state")
 
     def solve(self, spec, timeout=1800):
-        spec = {"method": "project", "layers": list(range(20,36)), "target_rel": .002, "k": 1, **spec}
+        if "layers" not in spec:
+            n_layers = int((self.state().get("geometry") or {}).get("n_layers") or 0)
+            default_layers = list(range(4, n_layers - 4)) if n_layers > 8 else list(range(20, 36))
+        else:
+            default_layers = spec["layers"]
+        spec = {"method": "project", "layers": default_layers, "target_rel": .002, "k": 1, **spec}
         job = self.request("/v1/cvec/studio/solve", spec)
         end = time.monotonic()+timeout
         while job["status"] == "running" and time.monotonic()<end:

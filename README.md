@@ -11,11 +11,15 @@
 
 ## Supported Models
 
-Currently, Steering Studio **only supports the following model architecture** (other architectures are not yet adapted):
+Steering Studio supports the following model architectures:
 
-| Model | Architecture / Geometry | Status |
-|---|---|---|
-| **Qwen4-35B-A3B** | `qwen4` · `trunk40` (`40` layers, `n_embd=2048`, `hc=4`) | Supported |
+| Model | Architecture / Geometry | Modes | Status |
+|---|---|---|---|
+| **Qwen4-35B-A3B** | `qwen4` · `trunk40` (`40` layers, `n_embd=2048`, `hc=4`) | `add`, `branch_lora` (`lm_head` + attn/shared) | Supported |
+| **Qwen3.8-Flash-Next** | `qwen3.8-flash-next` (`48` layers, `n_embd=2560`, hybrid GDN+QSA, `512` experts / `Top-10`, recommended `layers = 4..43`) | `add` (residual steering via `/v1/cvec` + `/v1/latent`) | Supported (`branch_lora` export pending) |
+
+> **Verified Qwen3.8-Flash-Next cards** (see [archive/flash/README.md](archive/flash/README.md)):  
+> `Flash-SelfEmotion-Think-CVec.gguf` and `Flash-UserFavor-Think-CVec.gguf` (`layers = 4..43`, `mode="add"`, recommended `scale = 0.04 – 0.05` single or `0.025 + 0.025` stacked).
 
 ---
 

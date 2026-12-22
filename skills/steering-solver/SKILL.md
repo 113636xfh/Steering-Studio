@@ -57,7 +57,8 @@ description: >-
 - **做 `branch_lora` 去拒答时**：**建议设 `protect: 0.0`（或 ≤ 0.2）**，因为 `branch_lora` 本身只修改 2048 维中的 2～4 个正交方向，天然不伤 `17*23` 等通用能力；若 `protect` 过高反而会把真正的拒答方向削弱，导致拒答率降不下来。
 
 ### 4. 作用层范围
-- 通过 `GET /v1/cvec/studio/state` 读取 `geometry.n_layers`（Qwen4 为 `40`），**排除前 4 层和后 4 层**：`layers = list(range(4, n_layers - 4))`（即 `[4, 5, ..., 35]`）。
+- 通过 `GET /v1/cvec/studio/state` 读取 `geometry.n_layers`（**Qwen4 为 `40`，Qwen3.8-Flash-Next 为 `48`**），**排除前 4 层和后 4 层**：`layers = list(range(4, n_layers - 4))`（Qwen4 为 `4..35`，Qwen3.8-Flash-Next 为 `4..43`）。
+- **Qwen3.8-Flash-Next 注意事项**：当前支持 `mode="add"` 残差向量求解与 `/v1/cvec` 热加载（`n_embd=2560`，未归一化 Think 向量推荐 `scale = 0.04 ~ 0.05`；若已单位化则按 `preview` 闭环扫描）；`branch_lora` 权重导出目前仍仅适配 Qwen4（`n_embd=2048`）。
 
 ---
 
